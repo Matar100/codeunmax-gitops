@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: codeunmax-api
+spec:
+  type: ClusterIP
+  selector:
+    app: codeunmax-api
+  ports:
+    - port: 80
+      targetPort: 3000

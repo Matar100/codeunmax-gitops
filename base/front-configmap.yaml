@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: codeunmax-front-content
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="fr">
+      <head><meta charset="utf-8"><title>Code un max</title></head>
+      <body>
+        <h1>Code un max — plateforme de cours</h1>
+        <p>Frontend servi par nginx. L'API repond sur le service
+           <code>codeunmax-api</code> du namespace <code>codeunmax</code>.</p>
+      </body>
+    </html>

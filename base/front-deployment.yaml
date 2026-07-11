@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codeunmax-front
+  labels:
+    app: codeunmax-front
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: codeunmax-front
+  template:
+    metadata:
+      labels:
+        app: codeunmax-front
+    spec:
+      containers:
+        - name: front
+          image: nginx:1.29-alpine
+          ports:
+            - containerPort: 80
+          env:
+            - name: REGION
+              value: "non-defini"
+          volumeMounts:
+            - name: content
+              mountPath: /usr/share/nginx/html
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        - name: content
+          configMap:
+            name: codeunmax-front-content

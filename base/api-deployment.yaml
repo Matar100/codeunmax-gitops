@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codeunmax-api
+  labels:
+    app: codeunmax-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: codeunmax-api
+  template:
+    metadata:
+      labels:
+        app: codeunmax-api
+    spec:
+      containers:
+        - name: api
+          image: coursmaxacrmn0707.azurecr.io/coursmax-api:1.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: PORT
+              value: "3000"
+            - name: ENVIRONMENT
+              value: "non-defini"
+            - name: REGION
+              value: "non-defini"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
